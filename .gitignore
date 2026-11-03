@@ -1,2 +1,28 @@
 # Local recovery dumps — keep out of git
 backups/
+
+# Local docker / runtime
+.env
+config.php
+.htaccess
+dist/
+
+# Dependencies installed by docker entrypoint / dist build
+smarty/libs/
+lib/PHPTAL.php
+lib/PHPTAL/
+
+# Writable runtime
+sessions/*
+!sessions/.htaccess
+log/*
+!log/.htaccess
+stat/*
+!stat/.htaccess
+latexcache/
+shi/
+smarty/kotoba/templates_c/
+smarty/kotoba/cache/
+
+# Docker seed board upload tree (created at runtime)
+/b/

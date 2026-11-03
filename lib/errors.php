@@ -15,7 +15,10 @@
 require_once dirname(dirname(__FILE__)) . '/config.php';
 require_once Config::ABS_PATH . '/lib/kgettext.php';
 
-class Error {
+/*
+ * Named KotobaErrorMessage: PHP 7+ already has a built-in Error class.
+ */
+class KotobaErrorMessage {
     private $image;
     private $text;
     private $title;
@@ -648,11 +651,11 @@ function kotoba_set_last_error($error) {
 }
 
 $ERRORS['NO_WORDS']
-    = new Error('No words for search.', 'Search.');
+    = new KotobaErrorMessage('No words for search.', 'Search.');
 $ERRORS['LONG_WORD']
-    = new Error('One of search words is more than 60 characters.', 'Search.');
+    = new KotobaErrorMessage('One of search words is more than 60 characters.', 'Search.');
 $ERRORS['UPLOAD_ERR_NO_FILE']
-    = new Error('No file uploaded.', 'Uploads.');
+    = new KotobaErrorMessage('No file uploaded.', 'Uploads.');
 
 function display_error_page($smarty, $error) {
     $smarty->assign('show_control', is_admin() || is_mod());

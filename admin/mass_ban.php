@@ -115,7 +115,7 @@ try {
                 // Ban for a month.
                 $reason = 'Mass ban utility';
                 $until = date(Config::DATETIME_FORMAT, time() + 60 * 60 * 24 * 30);
-                bans_add(ip2long($range_beg), ip2long($range_end), $reason, $until);
+                bans_add(kotoba_ip2long($range_beg), kotoba_ip2long($range_end), $reason, $until);
                 call_user_func(
                     Logging::$f['MASS_BAN_ADD'],
                     $range_beg,

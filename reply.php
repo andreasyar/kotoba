@@ -537,7 +537,7 @@ try {
 
     // Save post.
     $post = posts_add($board['id'], $thread['id'], $_SESSION['user'], $password,
-                      $name, $tripcode, ip2long($_SERVER['REMOTE_ADDR']),
+                      $name, $tripcode, kotoba_ip2long($_SERVER['REMOTE_ADDR']),
                       $subject, date(Config::DATETIME_FORMAT), $text, $sage);
 
     // Save attachment.

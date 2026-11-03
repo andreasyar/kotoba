@@ -28,7 +28,7 @@ require Config::ABS_PATH . '/smarty/libs/Smarty.class.php';
  */
 class SmartyKotobaSetup extends Smarty {
 
-    function SmartyKotobaSetup() {
+    function __construct() {
 
         // Fix warning on strftime.
         parent::__construct();
@@ -127,17 +127,33 @@ function locale_setup() {
  ***********/
 
 /**
+ * Convert dotted IPv4 to signed 32-bit int (MySQL INT / stored procedures).
+ * On 64-bit PHP ip2long() returns an unsigned value for 128.0.0.0+ which
+ * overflows signed INT (e.g. Docker bridge 172.x).
+ */
+function kotoba_ip2long($addr) {
+    $ip = ip2long($addr);
+    if ($ip === false) {
+        return false;
+    }
+    if ($ip > 2147483647) {
+        $ip -= 4294967296;
+    }
+    return (int)$ip;
+}
+
+/**
  * Returns remote client IP address converted to long value or throw
  * RemoteAddressException exception if address not defined or invalid.
  */
 function get_remote_addr() {
-    $ip = FALSE;
+    $ip = false;
 
     if (isset($_SERVER['REMOTE_ADDR'])) {
-        $ip = ip2long($_SERVER['REMOTE_ADDR']);
+        $ip = kotoba_ip2long($_SERVER['REMOTE_ADDR']);
     }
 
-    if ($ip == FALSE) {
+    if ($ip === false) {
         throw new RemoteAddressException();
     } else {
         return $ip;

@@ -275,8 +275,8 @@ class Config {
      */
     static $ADMIN_IPS = array();
 
-    // Maximum size of uploaded file in bytes.
-    const MAX_FILE_SIZE = 1560576;
+    // Maximum size of uploaded file in bytes (40 MiB).
+    const MAX_FILE_SIZE = 41943040;
 
     /* ***********************
      * Группы пользователей. *

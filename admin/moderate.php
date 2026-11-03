@@ -93,7 +93,7 @@ try {
         if (isset($_REQUEST['filter']['ip'])
                 && $_REQUEST['filter']['ip'] != '') {
 
-            $f['ip'] = ip2long($_REQUEST['filter']['ip']);
+            $f['ip'] = kotoba_ip2long($_REQUEST['filter']['ip']);
         }
     }
 

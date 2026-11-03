@@ -508,7 +508,7 @@ try {
     // Create empty thread and create post.
     $thread = threads_add($board['id'], null, null, 0, null);
     $post = posts_add($board['id'], $thread['id'], $_SESSION['user'], $password,
-                      $name, $tripcode, ip2long($_SERVER['REMOTE_ADDR']),
+                      $name, $tripcode, kotoba_ip2long($_SERVER['REMOTE_ADDR']),
                       $subject, date(Config::DATETIME_FORMAT), $text, null);
 
     // Закрепляем сообщение как оригинальное сообщение созданной пустой нити.

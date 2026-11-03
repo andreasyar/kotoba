@@ -399,7 +399,7 @@ function bans_check($ip) {
  * safe begining of IP-address range.
  */
 function bans_check_range_beg($range_beg) {
-    if ( ($range_beg = ip2long($range_beg)) == false) {
+    if ( ($range_beg = kotoba_ip2long($range_beg)) === false) {
         kotoba_set_last_error(new RangeBegError());
         return FALSE;
     }
@@ -412,7 +412,7 @@ function bans_check_range_beg($range_beg) {
  * FALSE if any error occurred and set last error to appropriate error object.
  */
 function bans_check_range_end($range_end) {
-    if ( ($range_end = ip2long($range_end)) == false) {
+    if ( ($range_end = kotoba_ip2long($range_end)) === false) {
         kotoba_set_last_error(new RangeEndError());
         return FALSE;
     }

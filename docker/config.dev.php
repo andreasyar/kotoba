@@ -1,0 +1,313 @@
+<?php
+/* *******************************
+ * This file is part of Kotoba.  *
+ * See license.txt for more info.*
+ *********************************/
+
+/*
+ * Local docker-compose defaults. Copied to config.php on first container start.
+ * Edit config.php after that — it is gitignored.
+ */
+
+include "PHPTAL.php";
+
+class Config {
+    /* *****************
+     * Общие настройки *
+     *******************/
+
+    /*
+     * Путь от корня документов к директории, где хранится index.php.
+     * В docker DocumentRoot = корень проекта, поэтому префикс пустой.
+     */
+    const DIR_PATH = '';
+
+    /*
+     * Абсолютный путь к директории, в которую установлена Котоба.
+     */
+    const ABS_PATH = '/var/www/html';
+
+    /*
+     * Абсолютный путь к директории для хранения временных файлов.
+     */
+    const TMP_PATH = '/tmp';
+
+    // Разрешить загружать одинакоые файлы. Значения: true или false.
+    const ALLOW_SAME_FILES = false;
+
+    /*
+     * en: Kotoba uses frames
+     * ru: Использовать фреймовый интерфейс. Значения: 0 или 1.
+     */
+    const FRAMED_INTERFACE = 0;
+
+    // Формат даты и времени сохранения сообщений. См. описание фукнции date().
+    const DATETIME_FORMAT = 'Y-m-d H:i:s';
+
+    // Logging date time format.
+    const LOG_DATETIME_FORMAT = 'Y-m-d';
+
+    // Имена локали.
+    static $LOCALE_NAMES = array('ru_RU.UTF-8', 'ru', 'rus', 'russian',
+                                 'ru_RU.utf8');
+
+    /*
+     * Язык для фукнций работы с многобайтовыми строками. См. описание фукнции
+     * mb_language().
+     */
+    const MB_LANGUAGE = 'ru';
+
+    // Кодировка для фукнций работы с многобайтовыми строками.
+    const MB_ENCODING = 'UTF-8';
+
+    // Кодировка для обмена данными с базой данных.
+    const SQL_ENCODING = 'utf8';
+
+    // Часовой пояс.
+    const DEFAULT_TIMEZONE = 'Europe/Moscow';
+
+    // Название имейджборды.
+    const IB_NAME = 'Kotoba (docker)';
+
+    // Включение интеграции с макрочаном.
+    const ENABLE_MACRO = false;
+
+    // Включение постинга видео с ютуба.
+    const ENABLE_YOUTUBE = false;
+
+    // Captcha enable.
+    const ENABLE_CAPTCHA = true;
+
+    // Availiable captcha.
+    static $CAPTCHAS = array('captcha', 'animaptcha');
+
+    // Used captcha. Copy from $CAPTCHAS array.
+    const CAPTCHA = 'captcha';
+
+    // Включение поиска.
+    const ENABLE_SEARCH = true;
+
+    // Включение фильтра слов.
+    const ENABLE_WORDFILTER = true;
+
+    // Включение фильтрации спама.
+    const ENABLE_SPAMFILTER = true;
+
+    // Включение перевода текста сообщения.
+    const ENABLE_TRANSLATION = false;
+
+    // Включение отображения страны автора сообщения.
+    const ENABLE_GEOIP = false;
+
+    // Включение рисования.
+    const ENABLE_SHI = false;
+
+    // Включение идентификатора поста.
+    const ENABLE_POSTID = false;
+
+    // Имя доски новостей.
+    const NEWS_BOARD = 'n';
+
+    // Имя доски баннеров.
+    const BANNERS_BOARD = 'misc';
+
+    // Имена досок, которые будут принудительно не видны в списке досок.
+    static $INVISIBLE_BOARDS = array(Config::NEWS_BOARD, Config::BANNERS_BOARD);
+
+    /* *******************************************************
+     * Настройки пользователя Гость (настройки по умолчанию) *
+     *********************************************************/
+
+    // Идентифиатор пользователя Гость.
+    const GUEST_ID = 1;
+
+    // Число нитей на странице просмотра доски.
+    const THREADS_PER_PAGE = 10;
+
+    // Число сообщений в нити на странице просмотра доски.
+    const POSTS_PER_THREAD = 5;
+
+    /*
+     * Сообщения, в которых число строк превышает это число, будут урезаны
+     * при просмотре доски.
+     */
+    const LINES_PER_POST = 15;
+
+    //Стиль оформления страниц.
+    const STYLESHEET = 'kusaba.css';
+
+    /*
+     * Язык.
+     *
+     * Замечание: Этот язык будет использоваться для ведения логов и административных скриптов.
+     * Подразумевается, что родной язык администратора тот же, что и у гостей. То есть
+     * администраторы и модераторы автоматически используют язык по умолчанию.
+     */
+    const LANGUAGE = 'rus';
+
+    /* ***********************
+     * Настройки базы данных *
+     *************************/
+
+    const DB_HOST = 'db';
+    const DB_USER = 'kotoba';
+    const DB_PASS = 'kotoba';
+    const DB_BASENAME = 'kotoba';
+
+    /* ************************
+     * Работа с изображениями *
+     **************************/
+
+    const TRY_IMAGE_GD = 1;
+    const TRY_IMAGE_IM = 0;
+
+    // Мнимальная ширина загружаемого изображения.
+    const MIN_IMGWIDTH = 32;
+
+    // Минимальная высота загружаемого изображения.
+    const MIN_IMGHEIGHT = 32;
+
+    // Минимальный размер загружаемого изображения в байтах.
+    const MIN_IMGSIZE = 1000;
+
+    /*
+     * en: small image over that limit wouldn't
+     * ru: Минимальный размер изображения в байтах.
+     */
+    const SMALLIMAGE_LIMIT_FILE_SIZE = 1048576;
+
+    // Ширина уменьшенной копии файлов.
+    const THUMBNAIL_WIDTH = 200;
+
+    // Высота уменьшенной копии файлов.
+    const THUMBNAIL_HEIGHT = 200;
+
+    /* *************
+     * Ограничения *
+     ***************/
+
+    // Глобальный бамплимит.
+    const BUMPLIMIT = 30;
+
+    /*
+     * Минимальное и максимальное число строк сообщения,
+     * отображаемое на странице просмотра доски.
+     */
+    const MIN_LINESPERPOST= 1;
+    const MAX_LINESPERPOST = 50;
+
+    /*
+     * Минимальное и максимальное количество сообщений
+     * в нити на страние просмотра доски.
+     */
+    const MIN_POSTSPERTHREAD = 1;
+    const MAX_POSTSPERTHREAD = 20;
+
+    // Минимальное и максимальное количество нитей на страние просмотра доски.
+    const MIN_THREADSPERPAGE = 3;
+    const MAX_THREADSPERPAGE = 30;
+
+    /*
+     * en: No more than pages in board preview
+     * ru: Максимальное количество страниц в просмотре доски.
+     */
+    const PAGES_ONBOARD = 11;
+
+    // Число постов доски, по достижению которого начинают тонуть нити.
+    const POST_LIMIT = 600;
+
+    // Максимальная длина текста сообщения в байтах.
+    const MAX_MESSAGE_LENGTH = 30000;
+
+    // Максимальная длина аннотации в байтах.
+    const MAX_ANNOTATION_LENGTH = 30000;
+
+    // Максимальная длина темы в байтах.
+    const MAX_THEME_LENGTH = 120;
+
+    // Максимальная длина имени в байтах.
+    const MAX_NAME_LENGTH = 64;
+
+    /*
+     * Время жизни сессии и кукис в секундах. Используется для параметров
+     * session.gc_maxlifetime и session.cookie_lifetime.
+     * 86400 = 60 * 60 * 24 = один день.
+     */
+    const SESSION_LIFETIME = 86400;
+
+    /*
+     * Максимальная длина сслыки на файл, имени загружаемого файла или кода
+     * видео.
+     */
+    const MAX_FILE_LINK = 2048;
+
+    /*
+     * ip адеса администраторов. Если вы хотите ограничить административный
+     * доступ заданными адресами, то перечислите их в массиве. В противном
+     * случае оставьте массив пустым.
+     */
+    static $ADMIN_IPS = array();
+
+    // Maximum size of uploaded file in bytes (40 MiB).
+    const MAX_FILE_SIZE = 41943040;
+
+    /* ***********************
+     * Группы пользователей. *
+     *************************/
+
+    const ADM_GROUP_NAME = 'Administrators';
+    const MOD_GROUP_NAME = 'Moderators';
+    const USR_GROUP_NAME = 'Users';
+    const GST_GROUP_NAME = 'Guests';
+
+    /*
+     * Группы модераторов. Все группы модераторов досок также должны быть
+     * добавлены сюда.
+     */
+    static $MOD_GROUPS = array(Config::MOD_GROUP_NAME);
+
+    /* ********
+     * Разное *
+     **********/
+
+    /*
+     * Типы вложений. (Не изменяте эти настройки, если вы на 100% не уверены в
+     * том, что делаете.)
+     */
+    const ATTACHMENT_TYPE_FILE = 1;
+    const ATTACHMENT_TYPE_LINK = 2;
+    const ATTACHMENT_TYPE_VIDEO = 3;
+    const ATTACHMENT_TYPE_IMAGE = 4;
+
+    // LaTeX
+    const LATEX_BINARY = '/usr/bin/latex';
+    const DVIPS_BINARY = '/usr/bin/dvips';
+    const CONVERT_BINARY = '/usr/bin/convert';
+
+    /**
+     * Kotoba engine version.
+     */
+    const version = "2.0.0";
+
+    final public static function autoload($classname) {
+        $classname = str_replace("\\", DIRECTORY_SEPARATOR, $classname);
+        $path = "lib" . DIRECTORY_SEPARATOR . "$classname.php";
+        if (file_exists($path)) {
+            require $path;
+        }
+    }
+
+    final public static function autoloadRegister() {
+        spl_autoload_register(array(__CLASS__, 'autoload'));
+    }
+}
+
+/*
+ * Global predefines.
+ */
+ini_set('register_globals', false);
+date_default_timezone_set(Config::DEFAULT_TIMEZONE);
+ini_set('session.save_path', Config::ABS_PATH . '/sessions');
+ini_set('session.gc_maxlifetime', Config::SESSION_LIFETIME);
+Config::autoloadRegister();
+?>
