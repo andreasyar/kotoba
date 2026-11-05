@@ -32,6 +32,7 @@ tar -C "${ROOT}" \
   --exclude='./dist' \
   --exclude='./docker' \
   --exclude='./backups' \
+  --exclude='./.work' \
   --exclude='./nbproject' \
   --exclude='./sessions/*' \
   --exclude='./log/*' \

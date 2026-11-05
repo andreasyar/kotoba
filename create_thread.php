@@ -295,8 +295,6 @@ try {
                 exit(1);
             }
             $attachment_type = Config::ATTACHMENT_TYPE_VIDEO;
-        } else {
-            throw new UnknownUploadTypeException();
         }
     }
 

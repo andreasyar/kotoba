@@ -1,5 +1,8 @@
-# Local recovery dumps — keep out of git
+# Local backups — keep out of git
 backups/
+
+# Local scratch files
+.work/
 
 # Local docker / runtime
 .env
@@ -26,3 +29,6 @@ smarty/kotoba/cache/
 
 # Docker seed board upload tree (created at runtime)
 /b/
+
+# Tool caches
+__pycache__/

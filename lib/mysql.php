@@ -1594,7 +1594,7 @@ function db_images_get_same($link, $board_id, $user_id, $image_hash) {
     }
 
     $images = array();
-    if (mysqli_affected_rows($link) > 0) {
+    if ($result instanceof mysqli_result) {
         while ( ($row = mysqli_fetch_assoc($result)) != NULL) {
             if (!isset($thread_data[$row['thread_id']])) {
                 $thread_data[$row['thread_id']] = array('id' => $row['thread_id'],
