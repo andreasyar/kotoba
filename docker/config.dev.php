@@ -287,7 +287,7 @@ class Config {
     /**
      * Kotoba engine version.
      */
-    const version = "2.0.0";
+    const version = "2.0.1";
 
     final public static function autoload($classname) {
         $classname = str_replace("\\", DIRECTORY_SEPARATOR, $classname);
